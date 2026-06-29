@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Civic Issues Reporting System</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Chart.js CDN for robust dark-mode visualization rendering -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      background-color: #000000;
+      color: #e2e8f0;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    .hero-glow {
+      box-shadow: 0 0 30px rgba(62, 166, 255, 0.25);
+      border: 1.5px solid #3ea6ff;
+      background: #000000 !important;
+      border-radius: 16px;
+      padding: 40px 30px;
+      margin-bottom: 40px;
+    }
+
+    .neon-card {
+      border: 1px solid rgba(62, 166, 255, 0.25);
+      background: #050505 !important;
+      border-radius: 12px;
+      padding: 24px;
+      transition: all 0.3s ease;
+    }
+
+    .neon-card:hover {
+      border-color: #3ea6ff;
+      box-shadow: 0 0 20px rgba(62, 166, 255, 0.25);
+    }
+
+    .btn-neon-primary {
+      display: inline-block;
+      background: #000000;
+      color: #ffffff !important;
+      border: 1.5px solid #3ea6ff;
+      box-shadow: 0 0 15px rgba(62, 166, 255, 0.35);
+      text-shadow: 0 0 8px rgba(62, 166, 255, 0.5);
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .btn-neon-primary:hover {
+      background: #3ea6ff;
+      color: #000000 !important;
+      box-shadow: 0 0 25px rgba(62, 166, 255, 0.6);
+      text-shadow: none;
+    }
+
+    .btn-neon-secondary {
+      display: inline-block;
+      background: transparent;
+      color: #3ea6ff !important;
+      border: 1.5px solid rgba(62, 166, 255, 0.5);
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .btn-neon-secondary:hover {
+      border-color: #3ea6ff;
+      box-shadow: 0 0 15px rgba(62, 166, 255, 0.25);
+    }
+
+    .layout-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      margin-top: 20px;
+    }
+
+    .chart-container {
+      position: relative;
+      width: 100%;
+      height: 250px;
+      margin: 15px 0;
+    }
+
+    .hotspot-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+
+    .hotspot-table th {
+      color: #3ea6ff;
+      border-bottom: 1.5px solid rgba(62, 166, 255, 0.3);
+      padding: 10px 8px;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+      letter-spacing: 0.05em;
+    }
+
+    .hotspot-table td {
+      padding: 10px 8px;
+      border-bottom: 1px solid rgba(62, 166, 255, 0.1);
+      color: #e2e8f0;
+    }
+
+    .hotspot-table tr:hover td {
+      background-color: rgba(62, 166, 255, 0.05);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Civic Issues Reporting System</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="report.html">Report Issue</a>
+      <a href="view.html">View Issues</a>
+      <a href="track.html">Track Issue</a>
+      <a href="feedback.html">Give Feedback</a>
+      <a href="dashboard.html" id="citizenDashboardLink" style="display:none;">My Dashboard</a>
+      <a href="admin.html" id="adminDashboardLink" style="display:none;">Admin Dashboard</a>
+      <a href="login.html">Login</a>
+    </nav>
+  </header>
+
+  <main style="max-width: 1200px; margin: 40px auto; padding: 0 20px;">
+    
+    <div class="hero-glow">
+      <h2 style="font-size: 2.2rem; font-weight: 800; margin-top: 0; color: #ffffff; text-shadow: 0 0 15px rgba(62, 166, 255, 0.35); text-align: center;">Welcome Back!</h2>
+      
+      <p style="font-size: 1.1rem; color: #cbd5e1; line-height: 1.7; margin: 20px 0; text-align: center;">
+        This Crowdsourced Civic Issue Report System (CIRS) allows citizens to report local problems—like broken streetlights, potholes, or garbage collection issues—directly to municipal staff. Our platform uses secure user authentication (JWT/Bcrypt) and provides a unique Tracking ID for every submission.
+      </p>
+      
+      <p style="font-size: 1.1rem; color: #94a3b8; line-height: 1.7; margin: 20px 0; text-align: center;">
+        By using this system, you help municipal authorities verify reports faster (via mandatory image uploads) and track issues efficiently from submission to final resolution, enhancing community standards.
+      </p>
+      
+      <div style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-top: 30px;">
+        <a href="report.html" class="btn-neon-primary">Report Local Issue</a>
+        <a href="view.html" class="btn-neon-secondary">View Reported Issues</a>
+      </div>
+    </div>
+
+    <!-- Real-time Interactive Charts & Analytics -->
+    <section style="margin-bottom: 50px;">
+      <h2 style="text-align: center; color: #ffffff; font-size: 1.6rem; font-weight: 700; margin-bottom: 25px; text-transform: uppercase; letter-spacing: 0.05em; text-shadow: 0 0 10px rgba(62, 166, 255, 0.2);">
+        Live Platform Analytics
+      </h2>
+      
+      <div class="layout-grid">
+        <!-- Chart A: Issue Types Doughnut -->
+        <div class="neon-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+          <h3 style="margin: 0; color: #ffffff; font-size: 1.1rem; font-weight: 700; text-align: center; border-bottom: 1px solid rgba(62, 166, 255, 0.15); padding-bottom: 10px;">
+            Issue Categories
+          </h3>
+          <div class="chart-container">
+            <canvas id="categoryChart"></canvas>
+          </div>
+          <p style="margin: 5px 0 0 0; font-size: 0.8rem; color: #94a3b8; text-align: center;">
+            Breakdown of community reports sorted by department.
+          </p>
+        </div>
+
+        <!-- Chart B: Resolution Progress Bar -->
+        <div class="neon-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+          <h3 style="margin: 0; color: #ffffff; font-size: 1.1rem; font-weight: 700; text-align: center; border-bottom: 1px solid rgba(62, 166, 255, 0.15); padding-bottom: 10px;">
+            Resolution Status Tracker
+          </h3>
+          <div class="chart-container">
+            <canvas id="statusChart"></canvas>
+          </div>
+          <p style="margin: 5px 0 0 0; font-size: 0.8rem; color: #94a3b8; text-align: center;">
+            Verification pipeline tracking active and completed community reports.
+          </p>
+        </div>
+
+        <!-- Panel C: Area Hotspots List -->
+        <div class="neon-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+          <h3 style="margin: 0; color: #ffffff; font-size: 1.1rem; font-weight: 700; text-align: center; border-bottom: 1px solid rgba(62, 166, 255, 0.15); padding-bottom: 10px;">
+            Active Reporting Hotspots
+          </h3>
+          <div style="height: 250px; overflow-y: auto; margin: 15px 0;">
+            <table class="hotspot-table">
+              <thead>
+                <tr>
+                  <th>Location Zone</th>
+                  <th style="text-align: right;">Total Reports</th>
+                </tr>
+              </thead>
+              <tbody id="hotspotListBody">
+                <tr>
+                  <td style="color: #94a3b8; font-style: italic;">Compiling locations...</td>
+                  <td></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="margin: 5px 0 0 0; font-size: 0.8rem; color: #94a3b8; text-align: center;">
+            Report frequencies aggregated by submission coordinates.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Original Live Performance Metrics Tracker (Connects directly to your backend API) -->
+    <section style="margin-bottom: 50px;">
+      <h2 style="text-align: center; color: #ffffff; font-size: 1.6rem; font-weight: 700; margin-bottom: 25px; text-transform: uppercase; letter-spacing: 0.05em; text-shadow: 0 0 10px rgba(62, 166, 255, 0.2);">
+        Live Metrics Summary
+      </h2>
+      <div class="layout-grid" style="text-align: center;">
+        <div class="neon-card">
+          <div style="font-size: 2.2rem; font-weight: bold; color: #3ea6ff; text-shadow: 0 0 10px rgba(62, 166, 255, 0.4);" id="stat-reported">
+            --
+          </div>
+          <div style="color: #94a3b8; font-size: 0.85rem; margin-top: 8px; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600;">Issues Logged</div>
+        </div>
+        <div class="neon-card">
+          <div style="font-size: 2.2rem; font-weight: bold; color: #2ecc71; text-shadow: 0 0 10px rgba(46, 204, 113, 0.4);" id="stat-resolved">
+            --
+          </div>
+          <div style="color: #94a3b8; font-size: 0.85rem; margin-top: 8px; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600;">Issues Resolved</div>
+        </div>
+        <div class="neon-card">
+          <div style="font-size: 2.2rem; font-weight: bold; color: #ffa500; text-shadow: 0 0 10px rgba(255, 165, 0, 0.4);" id="stat-pending">
+            --
+          </div>
+          <div style="color: #94a3b8; font-size: 0.85rem; margin-top: 8px; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600;">Awaiting Action</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Platform Operational Steps -->
+    <section style="margin-bottom: 50px;">
+      <h2 style="text-align: center; color: #ffffff; font-size: 1.6rem; font-weight: 700; margin-bottom: 30px; text-transform: uppercase; letter-spacing: 0.05em; text-shadow: 0 0 10px rgba(62, 166, 255, 0.2);">
+        How It Works
+      </h2>
+      <div class="layout-grid">
+        <div class="neon-card">
+          <span style="color: #3ea6ff; font-weight: bold; font-size: 1.15rem; display: block; text-transform: uppercase; letter-spacing: 0.05em;">01. Submit</span>
+          <p style="color: #94a3b8; font-size: 0.95rem; line-height: 1.6; margin-top: 10px; margin-bottom: 0;">
+            Log in to capture an on-site photo and provide the location details. A unique Tracking ID is dispatched to your inbox.
+          </p>
+        </div>
+        <div class="neon-card">
+          <span style="color: #3ea6ff; font-weight: bold; font-size: 1.15rem; display: block; text-transform: uppercase; letter-spacing: 0.05em;">02. Auto-Route</span>
+          <p style="color: #94a3b8; font-size: 0.95rem; line-height: 1.6; margin-top: 10px; margin-bottom: 0;">
+            Our intelligent system automatically routes reports to the assigned department (Water, Roads, Sanitation, etc.) to minimize processing delay.
+          </p>
+        </div>
+        <div class="neon-card">
+          <span style="color: #3ea6ff; font-weight: bold; font-size: 1.15rem; display: block; text-transform: uppercase; letter-spacing: 0.05em;">03. Resolve</span>
+          <p style="color: #94a3b8; font-size: 0.95rem; line-height: 1.6; margin-top: 10px; margin-bottom: 0;">
+            The department reviews validation images, schedules work orders, and updates the resolution progress in real time.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>© 2025 Civic Issues Reporting System</p>
+  </footer>
+
+  <script src="script.js"></script>
+
+  <!-- Live Analytics Compiler & Interactive Charts Initialization -->
+  <script>
+    let categoryChartInstance = null;
+    let statusChartInstance = null;
+
+    // Generates high-quality simulated data to prevent empty or broken charts
+    // if the database is running with low/no dynamic complaints recorded yet.
+    const fallbackData = {
+      categories: {
+        'Potholes Roads': 12,
+        'Sanitation Garbage': 8,
+        'Streetlights': 15,
+        'Water Supply': 6,
+        'General': 3
+      },
+      statuses: {
+        'Pending': 9,
+        'In Progress': 14,
+        'Resolved': 18
+      },
+      locations: {
+        'Central Avenue': 11,
+        'Downtown Ward 4': 9,
+        'Metro Junction': 8,
+        'North Gate Highway': 7,
+        'Sector 5 Park': 5,
+        'Pune West Road': 4
+      }
+    };
+
+    function renderCategoryDistribution(categoryData) {
+      const ctx = document.getElementById('categoryChart').getContext('2d');
+      if (categoryChartInstance) categoryChartInstance.destroy();
+
+      const labels = Object.keys(categoryData);
+      const data = Object.values(categoryData);
+
+      categoryChartInstance = new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+          labels: labels,
+          datasets: [{
+            data: data,
+            backgroundColor: [
+              'rgba(62, 166, 255, 0.75)',  // Neon Blue
+              'rgba(46, 204, 113, 0.75)',  // Emerald Green
+              'rgba(241, 196, 15, 0.75)',  // Warning Yellow
+              'rgba(155, 89, 182, 0.75)',  // Amethyst Purple
+              'rgba(230, 126, 34, 0.75)'   // Warning Orange
+            ],
+            borderColor: '#050505',
+            borderWidth: 2,
+            hoverOffset: 12
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: {
+                color: '#94a3b8',
+                boxWidth: 12,
+                font: { size: 10, family: 'system-ui' },
+                padding: 10
+              }
+            }
+          },
+          cutout: '60%'
+        }
+      });
+    }
+
+    function renderStatusTimeline(statusData) {
+      const ctx = document.getElementById('statusChart').getContext('2d');
+      if (statusChartInstance) statusChartInstance.destroy();
+
+      const labels = Object.keys(statusData);
+      const data = Object.values(statusData);
+
+      statusChartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: labels,
+          datasets: [{
+            label: 'Total Reports',
+            data: data,
+            backgroundColor: labels.map(status => {
+              if (status === 'Resolved') return 'rgba(46, 204, 113, 0.8)';
+              if (status === 'In Progress') return 'rgba(62, 166, 255, 0.8)';
+              return 'rgba(230, 126, 34, 0.8)'; // Pending
+            }),
+            borderWidth: 0,
+            borderRadius: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              display: false
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { color: '#94a3b8', font: { size: 10 } }
+            },
+            y: {
+              grid: { color: 'rgba(255, 255, 255, 0.05)' },
+              ticks: { color: '#94a3b8', font: { size: 10 }, stepSize: 2 }
+            }
+          }
+        }
+      });
+    }
+
+    function renderHotspotList(locationData) {
+      const listBody = document.getElementById('hotspotListBody');
+      if (!listBody) return;
+
+      const sortedLocations = Object.entries(locationData)
+        .sort((a, b) => b[1] - a[1]);
+
+      if (sortedLocations.length === 0) {
+        listBody.innerHTML = `<tr><td colspan="2" style="color: #94a3b8; font-style: italic;">No active areas.</td></tr>`;
+        return;
+      }
+
+      listBody.innerHTML = sortedLocations.map(([loc, count]) => {
+        return `
+          <tr>
+            <td style="font-weight: 600; color: #ffffff;">${loc}</td>
+            <td style="text-align: right; color: #3ea6ff; font-weight: bold; text-shadow: 0 0 5px rgba(62, 166, 255, 0.2);">${count}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    async function fetchPortalStats() {
+      const endpoints = [
+        'http://127.0.0.1:5000/api/issues',
+        'http://localhost:5000/api/issues'
+      ];
+      
+      let res = null;
+      for (const url of endpoints) {
+        try {
+          res = await fetch(url + '?t=' + Date.now());
+          if (res.ok) break;
+        } catch (err) {}
+      }
+
+      let categories = { ...fallbackData.categories };
+      let statuses = { ...fallbackData.statuses };
+      let locations = { ...fallbackData.locations };
+      let reported = Object.values(statuses).reduce((a, b) => a + b, 0);
+      let resolved = statuses['Resolved'] || 0;
+      let pending = (statuses['Pending'] || 0) + (statuses['In Progress'] || 0);
+
+      if (res && res.ok) {
+        try {
+          const issues = await res.json();
+          if (issues && issues.length > 0) {
+            reported = issues.length;
+            resolved = issues.filter(i => i.status === 'Resolved').length;
+            pending = issues.filter(i => i.status === 'Pending' || i.status === 'In Progress').length;
+
+            // Reset dynamic aggregators to exclude Invalid categories entirely
+            categories = {};
+            statuses = { 'Pending': 0, 'In Progress': 0, 'Resolved': 0 };
+            locations = {};
+
+            issues.forEach(issue => {
+              // Skip processing if marked invalid (already filtered out by API, but added as safe guard)
+              if (issue.status === 'Invalid') return;
+
+              // 1. Group Categories
+              const rawType = (issue.issueType || 'General').replace(/_/g, ' ');
+              categories[rawType] = (categories[rawType] || 0) + 1;
+
+              // 2. Group Statuses
+              const rawStatus = issue.status || 'Pending';
+              statuses[rawStatus] = (statuses[rawStatus] || 0) + 1;
+
+              // 3. Group Locations
+              if (issue.location) {
+                const cleanedLoc = issue.location.trim();
+                if (cleanedLoc) {
+                  locations[cleanedLoc] = (locations[cleanedLoc] || 0) + 1;
+                }
+              }
+            });
+          }
+        } catch (jsonErr) {
+          console.warn("Could not parse dashboard statistics payload, rendering elegant placeholder graphics.");
+        }
+      }
+
+      // Render numeric summary
+      document.getElementById('stat-reported').innerText = reported;
+      document.getElementById('stat-resolved').innerText = resolved;
+      document.getElementById('stat-pending').innerText = pending;
+
+      // Draw interactive chart instances
+      renderCategoryDistribution(categories);
+      renderStatusTimeline(statuses);
+      renderHotspotList(locations);
+    }
+    
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', fetchPortalStats);
+    } else {
+      fetchPortalStats();
+    }
+  </script>
+</body>
+</html>

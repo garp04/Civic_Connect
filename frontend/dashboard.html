@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Citizen Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Citizen Dashboard</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="report.html">Report Issue</a>
+      <a href="view.html">View Issues</a>
+      <a href="track.html">Track Issue</a>
+      <a href="feedback.html">Give Feedback</a>
+      <a href="dashboard.html" id="citizenDashboardLink" style="display:none; font-weight:bold;">My Dashboard</a>
+      <a href="admin.html" id="adminDashboardLink" style="display:none;">Admin Dashboard</a>
+      <a href="login.html">Login</a>
+    </nav>
+  </header>
+
+  <main>
+    <div id="dashboardContainer" style="max-width: 800px; margin: 20px auto; padding: 20px; background: #000000; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+      <h2>Welcome Back</h2>
+      <p>Below is the history of all civic complaints you have submitted. Your unique tracking details have also been sent directly to your registered email or phone number.</p>
+      <hr style="margin-bottom: 20px; border: 0; border-top: 1px solid #000000;">
+      
+      <!-- script.js automatically injects the personal user history right here -->
+      <div id="userIssuesQueue">Loading your history...</div>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2025 Civic Issues Reporting System</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

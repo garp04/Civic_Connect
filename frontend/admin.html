@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Admin Dashboard - Issue Management</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="report.html">Report Issue</a>
+      <a href="view.html">View Issues</a>
+      <a href="track.html">Track Issue</a>
+      <a href="feedback.html">Give Feedback</a>
+      <a href="admin.html" id="adminDashboardLink" style="display:none;">Admin Dashboard</a>
+      <a href="login.html">Login</a>
+      
+    </nav>
+  </header>
+
+  <main>
+    <h2>Admin Management Dashboard</h2>
+    
+    <div style="margin-bottom: 20px; border-bottom: 2px solid #ccc;">
+        <button id="showIssuesBtn" onclick="showAdminTab('issues')" style="padding: 10px 20px; font-weight: bold; background-color: #0077cc; color: white; border: none;">
+            Issue Review Queue
+        </button>
+        <button id="showFeedbackBtn" onclick="showAdminTab('feedback')" style="padding: 10px 20px; background-color: #f0f0f0; border: 1px solid #ccc;">
+            Citizen Feedback Reports
+        </button>
+    </div>
+
+    <div id="issueManagementContainer">
+        <h3>Issues Awaiting Action</h3>
+        <p>Use this panel to validate reported issues and update their status.</p>
+        <div id="issueManagementList">
+            <p>Loading active issues...</p>
+        </div>
+    </div>
+    
+    <div id="feedbackReviewContainer" style="display:none;">
+        <h3>Citizen Feedback Review</h3>
+        <p>Review issues where citizens have submitted a rating or comments.</p>
+        <div id="feedbackReviewList">
+            <p>Loading submitted feedback...</p>
+        </div>
+    </div>
+  </main>
+  <footer>
+    <p>© 2025 Civic Issues Reporting System</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Citizen Registration</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Citizen Sign-Up</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="report.html">Report Issue</a>
+      <a href="feedback.html">Give Feedback</a>
+      <a href="admin.html" id="adminDashboardLink" style="display:none;">Admin Dashboard</a>
+      <a href="login.html">Login</a>
+    </nav>
+  </header>
+  <main>
+    <h2>Create Your Account</h2>
+    <form id="registerForm">
+      <label for="reg_username">Username:</label>
+      <input type="text" id="reg_username" required>
+
+      <label for="reg_password">Password:</label>
+      <input type="password" id="reg_password" required>
+
+      <button type="submit">Sign Up</button>
+    </form>
+    <p id="regMessage" style="color: rgb(193, 10, 10); margin-top: 10px;"></p>
+    <p style="margin-top: 15px;">Already have an account? <a href="login.html">Login here</a>.</p>
+  </main>
+  <footer>
+    <p>© 2025 Civic Issues Reporting System</p>
+  </footer>
+  <script src="script.js"></script> 
+</body>
+</html>

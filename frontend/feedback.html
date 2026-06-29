@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Citizen Feedback</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Provide Feedback on Resolved Issue</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="report.html">Report Issue</a>
+      <a href="view.html">View Issues</a>
+      <a href="track.html">Track Issue</a>
+      <a href="feedback.html">Give Feedback</a>  <a href="admin.html" id="adminDashboardLink" style="display:none;">Admin Dashboard</a>
+      <a href="login.html">Login</a>
+    </nav>
+  </header>
+
+  <main>
+    <div id="feedbackContainer">
+
+        <div id="loginPromptFeedback" style="padding: 20px; background: rgba(0, 0, 0, 0.9); border-radius: 8px; text-align: center; color: #ffffff; border:1px solid #02538d; box-shadow: 0 0 15px rgba(0, 102, 161, 0.4); margin: 40px auto; max-width: 500px;">
+            <h2>Action Required</h2>
+            <p>You must be logged in to submit feedback.</p>
+            <p><a href="login.html" style="font-weight: bold; color: #a00101;">Click here to Login</a>.</p>
+        </div>
+
+        <form id="feedbackForm" style="display:none;"> 
+            <h2>Feedback Report</h2>
+            
+            <label for="feedbackId">Tracking ID:</label>
+            <input type="text" id="feedbackId" required placeholder="Enter the 10-digit Tracking ID">
+
+            <label for="rating">Satisfaction Rating (1-5 Stars):</label>
+            <select id="rating" required>
+                <option value="5">5 - Excellent</option>
+                <option value="4">4 - Good</option>
+                <option value="3">3 - Acceptable</option>
+                <option value="2">2 - Poor</option>
+                <option value="1">1 - Very Poor</option>
+            </select>
+
+            <label for="comments">Comments (Optional):</label>
+            <textarea id="comments" placeholder="Was the solution satisfactory?"></textarea>
+
+            <button type="submit">Submit Feedback</button>
+        </form>
+    </div>
+
+    <p id="feedbackMessage" style="color:rgb(0, 0, 0); font-weight: bold; padding: 10px; border: 1px solid rgb(0, 0, 0); background: #000000; margin-top: 20px; max-width: 500px; margin-left: auto; margin-right: auto;"></p>
+  </main>
+
+  <footer>
+    <p>© 2025 Civic Issues Reporting System</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

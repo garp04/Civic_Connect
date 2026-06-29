@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Report an Issue</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Report an Issue</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="report.html">Report Issue</a>
+      <a href="view.html">View Issues</a>
+      <a href="track.html">Track Issue</a>
+      <a href="feedback.html">Give Feedback</a>
+      <a href="dashboard.html" id="citizenDashboardLink" style="display:none;">My Dashboard</a>
+      <a href="admin.html" id="adminDashboardLink" style="display:none;">Admin Dashboard</a>
+      <a href="login.html">Login</a>
+      </nav>
+  </header>
+
+  <main>
+    <div id="reportContainer">
+      
+    <div id="loginPrompt" style="padding: 20px; background: hwb(0 0% 100% / 0.9); border-radius: 8px; text-align: center; color: #ffffff; border: 1px solid #02538d; box-shadow: 0 0 15px rgba(0, 102, 161, 0.4);">
+            <h2>Action Required</h2>
+            <p>You must be logged in to report a new issue.</p>
+            <p><a href="login.html" style="font-weight: bold; color: #a11601;">Click here to Login</a> or <a href="register.html" style="font-weight: bold; color: #910202;">Register</a>.</p>
+        </div>
+
+        <form id="issueForm" enctype="multipart/form-data" style="display:none;"> 
+          <label for="issueType">Issue Type:</label>
+          <select id="issueType" name="issueType" required>
+            <option value="">Select Category</option>
+            <option value="Potholes_Roads">Potholes / Road Damage</option>
+            <option value="Sanitation_Garbage">Sanitation / Garbage</option>
+            <option value="Streetlights">Broken Streetlights</option>
+            <option value="Water_Supply">Water Supply / Leakage</option>
+            <option value="General">Other / General</option>
+          </select>
+            <label for="name">Your Name:</label>
+            <input type="text" id="name" name="name" required autocomplete="name"> 
+
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required autocomplete="email">
+
+            <label for="description">Issue Description:</label>
+            <textarea id="description" name="description" required></textarea>
+
+            <label for="image">Upload Image (Mandatory):</label>
+            <input type="file" id="image" name="image" required> 
+
+            <label for="location">Location:</label>
+            <input type="text" id="location" name="location" placeholder="Enter location" required autocomplete="street-address">
+
+            <button type="submit">Submit Issue</button>
+        </form>
+        
+        <p id="confirmation" style="color:rgb(0, 0, 0); font-weight: bold; padding: 10px; border: 1px solid rgb(0, 0, 0); background: #000000; margin-top: 20px;"></p>
+        
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2025 Civic Issues Reporting System</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
